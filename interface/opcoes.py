@@ -1,6 +1,7 @@
 import pygame
 from configuracoes import config
 
+
 FUNDO = (8, 12, 35)
 PAINEL = (12, 25, 55)
 CIANO = (0, 210, 255)
@@ -9,6 +10,8 @@ HOVER = (25, 85, 130)
 BRANCO = (240, 248, 255)
 VERDE = (40, 220, 140)
 CINZA = (150, 170, 200)
+
+
 
 
 class TelaOpcoes:
@@ -33,16 +36,20 @@ class TelaOpcoes:
             ('ESC', 'Voltar ao menu principal'),
         ]
 
+
     def _rect(self, x, y, w, h):
         return pygame.Rect(int(self.largura*x), int(self.altura*y),
                            int(self.largura*w), int(self.altura*h))
+
 
     def abrir(self):
         self.arrastando_volume = False
         self.exibindo_tutorial = False
 
+
     def _ajustar_volume(self, mouse_x):
         config.definir_volume((mouse_x-self.barra_volume.left)/self.barra_volume.width)
+
 
     def _voltar(self):
         self.arrastando_volume = False
@@ -50,6 +57,7 @@ class TelaOpcoes:
             self.exibindo_tutorial = False
             return 'opcoes'
         return 'menu'
+
 
     def processar_eventos(self, eventos, pos_mouse):
         for evento in eventos:
@@ -78,9 +86,11 @@ class TelaOpcoes:
                 self.arrastando_volume = False
         return 'opcoes'
 
+
     def _texto(self, tela, texto, fonte, cor, x, y):
         imagem = fonte.render(texto, True, cor)
         tela.blit(imagem, imagem.get_rect(center=(int(x), int(y))))
+
 
     def _botao(self, tela, rect, texto, pos_mouse, cor=CIANO):
         preenchimento = HOVER if rect.collidepoint(pos_mouse) else PAINEL
@@ -88,9 +98,33 @@ class TelaOpcoes:
         pygame.draw.rect(tela, cor, rect, 2, border_radius=6)
         self._texto(tela, texto, self.fonte, BRANCO, *rect.center)
 
+
     def _titulo(self, tela, texto):
         self._texto(tela, texto, self.fonte_titulo, CIANO,
                     self.largura/2, self.altura*.12)
 
+
     def desenhar(self, tela, pos_mouse):
         tela.fill(FUNDO)
+        if self.exibindo_tutorial:
+            self._titulo(tela, 'COMO JOGAR')
+            for i, (tecla, acao) in enumerate(self.controles):
+                self._texto(tela, f'{tecla}  —  {acao}', self.fonte, BRANCO,
+                            self.largura * .5, self.altura * (.25 + .09 * i))
+        else:
+            self._titulo(tela, 'OPÇÕES')
+            self._texto(tela, f'Volume: {config.volume:.0%}', self.fonte, BRANCO,
+                        self.largura * .5, self.altura * .28)
+            pygame.draw.rect(tela, PAINEL, self.barra_volume, border_radius=5)
+            preenchimento = self.barra_volume.copy()
+            preenchimento.width = round(self.barra_volume.width * config.volume)
+            pygame.draw.rect(tela, CIANO, preenchimento, border_radius=5)
+            self._texto(tela, 'Modo de teste', self.fonte, BRANCO,
+                        self.largura * .34, self.btn_teste.centery)
+            modo = 'Ligado' if config.modo_teste else 'Desligado'
+            cor_modo = VERDE if config.modo_teste else CIANO
+            self._botao(tela, self.btn_teste, modo, pos_mouse, cor_modo)
+            self._botao(tela, self.btn_tutorial, 'Como jogar', pos_mouse)
+
+
+        self._botao(tela, self.btn_voltar, 'Voltar', pos_mouse)
