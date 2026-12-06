@@ -70,14 +70,17 @@ class TelaOpcoes:
             if evento.type == pygame.MOUSEBUTTONDOWN and evento.button == 1:
                 pos = evento.pos
                 if self.btn_voltar.collidepoint(pos):
+                    lgc_sons_gerais.barulho_botao_saida()
                     return self._voltar()
                 if not self.exibindo_tutorial:
                     if self.barra_volume.inflate(30, 36).collidepoint(pos):
                         self.arrastando_volume = True
                         self._ajustar_volume(pos[0])
                     elif self.btn_teste.collidepoint(pos):
+                        lgc_sons_gerais.botao_barulho_entrada()     # som botao entrada
                         config.modo_teste = not config.modo_teste
                     elif self.btn_tutorial.collidepoint(pos):
+                        lgc_sons_gerais.botao_barulho_entrada()     # som botao entrada
                         self.exibindo_tutorial = True
                         self.arrastando_volume = False
             elif evento.type == pygame.MOUSEMOTION and self.arrastando_volume:

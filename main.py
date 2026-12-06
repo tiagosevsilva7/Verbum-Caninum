@@ -271,9 +271,7 @@ def jogar():
             video.apresentar()
             relogio.tick(60)
 
-    else: 
-        lgc_sons_gerais.barulho_botao_saida()       # sons de saida
-        pygame.quit()
+    pygame.quit()
 
 
 
