@@ -250,6 +250,7 @@ def jogar():
             restantes = []
             for coletavel, nome in coletaveis:
                 if jogador.colliderect(coletavel):
+                    lgc_sons_gerais.som_dos_coletaveis(nome)        # Funcao dos coletaveis
                     quantidades[nome] += 1
                     placar += pontos_por_coletavel
                 else:
