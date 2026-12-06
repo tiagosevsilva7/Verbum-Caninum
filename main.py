@@ -1,9 +1,9 @@
 import random
 from pathlib import Path
 
-# Musica do Menu_Inical
+# Connfigurações gerais para os sons
 from utils import lgc_musica
-
+from utils import lgc_sons_gerais
 
 import pygame
 from interface.hud import ALTURA_FAIXA, HUD
@@ -171,6 +171,8 @@ def jogar():
     
     # Se o menu estiver aberto toca a musica
     menu_iniciar_musica = False
+    # Incia barulho do botao
+    barulho_botao = False
 
 
 
@@ -192,12 +194,17 @@ def jogar():
             else:
                 estado = menu.processar_eventos(eventos, pos_mouse)
             if estado == "jogando":
+
+                lgc_sons_gerais.botao_barulho_entrada()     # Barulho entrada
+
                 # Se estiver jogando para a musica
                 pygame.mixer.music.stop()
                 
                 jogador, posicao, coletaveis, quantidades, placar, proxima_aparicao = comecar_partida()
                 menu_iniciar_musica = False     # Para quando voltar o jogo iniciar a musica
+
             elif estado == "opcoes":
+                lgc_sons_gerais.botao_barulho_entrada()     # Barulho entrada
                 opcoes.abrir()
         elif estado == "opcoes":
             estado = opcoes.processar_eventos(eventos, pos_mouse)
@@ -208,6 +215,8 @@ def jogar():
                 hud.processar_evento(evento)
                 if evento.type == pygame.KEYDOWN:
                     if evento.key == pygame.K_ESCAPE:
+
+                        lgc_sons_gerais.barulho_botao_saida()       # sons de saida
                         estado = "menu"
                         menu_iniciar_musica = False     # Para quando voltar o jogo iniciar a musica
                     elif evento.key == pygame.K_r:
@@ -262,8 +271,9 @@ def jogar():
             video.apresentar()
             relogio.tick(60)
 
-
-    pygame.quit()
+    else: 
+        lgc_sons_gerais.barulho_botao_saida()       # sons de saida
+        pygame.quit()
 
 
 

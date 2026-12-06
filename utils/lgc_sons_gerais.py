@@ -1,0 +1,22 @@
+import pygame
+
+pygame.mixer.init()
+
+
+som_botao_entrada = pygame.mixer.Sound("assets/sons/barulho_botao_entrada.mp3")
+som_botao_entrada.set_volume(0.3)
+
+
+som_botao_saida = pygame.mixer.Sound("assets/sons/som_botao_saida1.mp3")
+som_botao_saida.set_volume(0.5)
+
+
+def botao_barulho_entrada():
+    som_botao_entrada.play()
+
+
+def barulho_botao_saida():
+    som_botao_saida.play()
+
+
+

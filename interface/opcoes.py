@@ -1,6 +1,9 @@
 import pygame
 from configuracoes import config
 
+# Importtando sons para o menu de opções
+from utils import lgc_sons_gerais
+
 
 FUNDO = (8, 12, 35)
 PAINEL = (12, 25, 55)
@@ -62,6 +65,7 @@ class TelaOpcoes:
     def processar_eventos(self, eventos, pos_mouse):
         for evento in eventos:
             if evento.type == pygame.KEYDOWN and evento.key == pygame.K_ESCAPE:
+                lgc_sons_gerais.barulho_botao_saida()       # sons de saida
                 return self._voltar()
             if evento.type == pygame.MOUSEBUTTONDOWN and evento.button == 1:
                 pos = evento.pos
