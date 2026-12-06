@@ -13,7 +13,7 @@ som_botao_saida.set_volume(0.5)
 
 
 som_do_turbo = pygame.mixer.Sound("assets/sons/som_turbo.ogg")
-som_do_turbo.set_volume(0.5)
+som_do_turbo.set_volume(0.2)
 
 
 som_da_cura = pygame.mixer.Sound("assets/sons/som_vida1.mp3")

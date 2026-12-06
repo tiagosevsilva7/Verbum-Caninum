@@ -172,7 +172,7 @@ def jogar():
     # Se o menu estiver aberto toca a musica
     menu_iniciar_musica = False
     # Incia barulho do botao
-    barulho_botao = False
+    musica_batalha = False
 
 
 
@@ -189,22 +189,27 @@ def jogar():
                 lgc_musica.musica_menu_inicial()
                 menu_iniciar_musica = True
 
+   
             if any(evento.type == pygame.KEYDOWN and evento.key == pygame.K_ESCAPE for evento in eventos):
                 estado = "sair"
             else:
                 estado = menu.processar_eventos(eventos, pos_mouse)
             if estado == "jogando":
 
-                lgc_sons_gerais.botao_barulho_entrada()     # Barulho entrada
+                lgc_sons_gerais.botao_barulho_entrada()     # Barulho de entrada
 
-                # Se estiver jogando para a musica
+                # Para a musica de menu
                 pygame.mixer.music.stop()
-                
+
+                # Musica de batalha
+                lgc_musica.musica_batalha()
+
                 jogador, posicao, coletaveis, quantidades, placar, proxima_aparicao = comecar_partida()
                 menu_iniciar_musica = False     # Para quando voltar o jogo iniciar a musica
 
             elif estado == "opcoes":
                 lgc_sons_gerais.botao_barulho_entrada()     # Barulho entrada
+                musica_batalha = True       # Para nao ter musica da batalha
                 opcoes.abrir()
         elif estado == "opcoes":
             estado = opcoes.processar_eventos(eventos, pos_mouse)
