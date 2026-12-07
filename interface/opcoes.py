@@ -1,6 +1,9 @@
 import pygame
 from configuracoes import config
 
+# Importtando sons para o menu de opções
+from utils import lgc_sons_gerais
+
 
 FUNDO = (8, 12, 35)
 PAINEL = (12, 25, 55)
@@ -62,18 +65,22 @@ class TelaOpcoes:
     def processar_eventos(self, eventos, pos_mouse):
         for evento in eventos:
             if evento.type == pygame.KEYDOWN and evento.key == pygame.K_ESCAPE:
+                lgc_sons_gerais.barulho_botao_saida()       # sons de saida
                 return self._voltar()
             if evento.type == pygame.MOUSEBUTTONDOWN and evento.button == 1:
                 pos = evento.pos
                 if self.btn_voltar.collidepoint(pos):
+                    lgc_sons_gerais.barulho_botao_saida()
                     return self._voltar()
                 if not self.exibindo_tutorial:
                     if self.barra_volume.inflate(30, 36).collidepoint(pos):
                         self.arrastando_volume = True
                         self._ajustar_volume(pos[0])
                     elif self.btn_teste.collidepoint(pos):
+                        lgc_sons_gerais.botao_barulho_entrada()     # som botao entrada
                         config.modo_teste = not config.modo_teste
                     elif self.btn_tutorial.collidepoint(pos):
+                        lgc_sons_gerais.botao_barulho_entrada()     # som botao entrada
                         self.exibindo_tutorial = True
                         self.arrastando_volume = False
             elif evento.type == pygame.MOUSEMOTION and self.arrastando_volume:

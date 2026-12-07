@@ -1,6 +1,9 @@
 import random
 from pathlib import Path
 
+# Connfigurações gerais para os sons
+from utils import lgc_musica
+from utils import lgc_sons_gerais
 
 import pygame
 from interface.hud import ALTURA_FAIXA, HUD
@@ -165,23 +168,48 @@ def jogar():
     menu = TelaMenu(largura, altura)
     opcoes = TelaOpcoes(largura, altura)
     estado = "menu"
+    
+    # Se o menu estiver aberto toca a musica
+    menu_iniciar_musica = False
+    # Incia barulho do botao
+    musica_batalha = False
+
 
 
     while estado != "sair":
         eventos = video.eventos()
         pos_mouse = video.posicao_logica(pygame.mouse.get_pos())
 
-
         if any(evento.type == pygame.QUIT for evento in eventos):
             estado = "sair"
         elif estado == "menu":
+
+            # Se o menu nao tiver sido iniciado ainda
+            if not menu_iniciar_musica:
+                lgc_musica.musica_menu_inicial()
+                menu_iniciar_musica = True
+
+   
             if any(evento.type == pygame.KEYDOWN and evento.key == pygame.K_ESCAPE for evento in eventos):
                 estado = "sair"
             else:
                 estado = menu.processar_eventos(eventos, pos_mouse)
             if estado == "jogando":
+
+                lgc_sons_gerais.botao_barulho_entrada()     # Barulho de entrada
+
+                # Para a musica de menu
+                pygame.mixer.music.stop()
+
+                # Musica de batalha
+                lgc_musica.musica_batalha()
+
                 jogador, posicao, coletaveis, quantidades, placar, proxima_aparicao = comecar_partida()
+                menu_iniciar_musica = False     # Para quando voltar o jogo iniciar a musica
+
             elif estado == "opcoes":
+                lgc_sons_gerais.botao_barulho_entrada()     # Barulho entrada
+                musica_batalha = True       # Para nao ter musica da batalha
                 opcoes.abrir()
         elif estado == "opcoes":
             estado = opcoes.processar_eventos(eventos, pos_mouse)
@@ -192,7 +220,10 @@ def jogar():
                 hud.processar_evento(evento)
                 if evento.type == pygame.KEYDOWN:
                     if evento.key == pygame.K_ESCAPE:
+
+                        lgc_sons_gerais.barulho_botao_saida()       # sons de saida
                         estado = "menu"
+                        menu_iniciar_musica = False     # Para quando voltar o jogo iniciar a musica
                     elif evento.key == pygame.K_r:
                         jogador, posicao, coletaveis, quantidades, placar, proxima_aparicao = comecar_partida()
 
@@ -203,6 +234,7 @@ def jogar():
         elif estado == "opcoes":
             opcoes.desenhar(tela, pos_mouse)
         elif estado == "jogando":
+            menu_iniciar_musica = True
             teclas = pygame.key.get_pressed()
             dx = teclas[pygame.K_d] - teclas[pygame.K_a]
             dy = teclas[pygame.K_s] - teclas[pygame.K_w]
@@ -223,6 +255,7 @@ def jogar():
             restantes = []
             for coletavel, nome in coletaveis:
                 if jogador.colliderect(coletavel):
+                    lgc_sons_gerais.som_dos_coletaveis(nome)        # Funcao som dos coletaveis
                     quantidades[nome] += 1
                     placar += pontos_por_coletavel
                 else:
@@ -243,7 +276,6 @@ def jogar():
         if estado != "sair":
             video.apresentar()
             relogio.tick(60)
-
 
     pygame.quit()
 
