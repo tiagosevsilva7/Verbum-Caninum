@@ -156,8 +156,15 @@ def comecar_partida():
 
 def jogar():
     pygame.init()
+    if not pygame.mixer.get_init():
+        pygame.mixer.init()
+    lgc_sons_gerais.carregar_sons()
+    # Aplica o volume geral
     config.definir_volume(config.volume)
-    video = TelaJogo((largura, altura), resolucao_preferida=(largura, altura))
+    video = TelaJogo(
+        (largura, altura),
+        resolucao_preferida=(largura, altura)
+    )
     tela = video.superficie
     pygame.display.set_caption("Verbum Caninum")
     caminho_mapa = Path(__file__).resolve().parent / "assets" / "mapas" / "arena_cidade_neon.png"
