@@ -1,16 +1,21 @@
-# Largura e Altura da tela
-LARGURA = 640
-ALTURA = 480
-CLOCK = 60
+# --- COLETÁVEIS ---
+CURA_VALOR = 20
+DROP_TURBO_INTERVALO = 10      # tempo do drop do turbo
+DROP_CURA_INTERVALO = 20       # tempo do drop da cura
 
-# Cores usadas
-PRETO = (0, 0, 0)
-BRANCO = (255, 255, 255)
-VERDE = (0, 255, 0)
-AZUL = (0, 0, 255)
-VERMELHO = (255, 50, 50)
+TURBO_DURACAO_MS = 6000        # tempo efeito turbo 
+TURBO_MULT_MOVIMENTO = 1.5     # mult velocidade mov
+TURBO_MULT_TIRO = 1.5          # mult velocidade projétil
 
-# Constantes para melhor movimentação 
-ACELERACAO = 0.30      
-ATRITO = 0.80
-VELOCIDADE_MAXIMA = 4.2
+
+SPRITES_COLETAVEIS = {
+    "pergaminho": "assets/imagens/pergaminho.png",
+    "turbo": "assets/imagens/turbo.png",
+    "cura": "assets/imagens/cura.png",
+}
+
+SONS_COLETAVEIS = {
+    "pergaminho": "assets/sons/som_pergaminho.mp3",
+    "turbo": "assets/sons/som_turbo.ogg",
+    "cura": "assets/sons/som_vida1.mp3",
+}
