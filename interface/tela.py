@@ -11,7 +11,7 @@ class TelaJogo:
         self.tamanho_janela = self._tamanho_proporcional(limite)
         self.janela = pygame.display.set_mode(self.tamanho_janela, pygame.RESIZABLE)
         self.superficie = pygame.Surface(tamanho_base).convert()
-        self.area = self.janela.get_rect()
+        self.area = self._area_logica()
         self.imagem_escalada = None
 
     def _tamanho_proporcional(self, tamanho):
@@ -19,6 +19,13 @@ class TelaJogo:
         largura_base, altura_base = self.tamanho_base
         escala = min(largura / largura_base, altura / altura_base)
         return max(1, round(largura_base * escala)), max(1, round(altura_base * escala))
+
+    def _area_logica(self):
+        tamanho = self._tamanho_proporcional(self.janela.get_size())
+        return pygame.Rect((0, 0), tamanho).move(
+            (self.janela.get_width() - tamanho[0]) // 2,
+            (self.janela.get_height() - tamanho[1]) // 2
+        )
 
     def _alternar_tela_cheia(self):
         if self.tela_cheia:
@@ -43,7 +50,7 @@ class TelaJogo:
                 eventos.append(evento)
 
 
-        self.area = self.janela.get_rect()
+        self.area = self._area_logica()
         for evento in eventos:
             if evento.type in (pygame.MOUSEBUTTONDOWN, pygame.MOUSEBUTTONUP, pygame.MOUSEMOTION):
                 evento.pos = self.posicao_logica(evento.pos)
@@ -56,5 +63,6 @@ class TelaJogo:
                 self.imagem_escalada = pygame.Surface(self.area.size).convert(self.superficie)
             pygame.transform.smoothscale(self.superficie, self.area.size, self.imagem_escalada)
             imagem = self.imagem_escalada
+        self.janela.fill((0, 0, 0))
         self.janela.blit(imagem, self.area)
         pygame.display.flip()
