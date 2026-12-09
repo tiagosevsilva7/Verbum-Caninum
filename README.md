@@ -107,27 +107,31 @@ Verbum-Caninum/
 
 ### Menu inicial
 
-<!-- ![Menu inicial de Verbum Caninum](docs/capturas/menu-inicial.png) -->
+[Menu inicial de Verbum Caninum](screenshots/menu-inicial.jpeg) 
 
 ### Opções do menu inicial
 
-<!-- ![Opções do menu inicial, com volume e modo de teste](docs/capturas/opcoes.png) -->
+[Opções do menu inicial, com volume e modo de teste](screenshots/opcoes.jpeg) 
 
 ### Tela de apresentação da história
 
-<!-- ![Apresentação da missão de Byte, com a história e as regras da partida](docs/capturas/apresentacao.png) -->
+[Apresentação da missão de Byte, com a história e as regras da partida](screenshots/apresentacao.jpeg) 
 
 ### Jogo rodando
 
-<!-- ![Byte na arena durante uma partida, com o HUD em exibição](docs/capturas/partida.png) -->
+[Byte na arena durante uma partida, com o HUD em exibição](screenshots/partida1.jpeg) 
+![Jogo rodando](screenshots/partida2.jpeg)
+![Jogo rodando](screenshots/partida3.jpeg)
+![Jogo rodando](screenshots/partida4.jpeg)
+![Jogo rodando](screenshots/partida5.jpeg)
 
 ### Tela de derrota
 
-<!-- ![Tela de derrota após a vida de Byte chegar a zero](docs/capturas/derrota.png) -->
+![Tela de derrota após a vida de Byte chegar a zero](screenshots/derrota.jpeg) 
 
 ### Tela de vitória
 
-<!-- ![Tela de vitória após a coleta dos três Pergaminhos Criptográficos](docs/capturas/vitoria.png) -->
+![Tela de vitória após a coleta dos três Pergaminhos Criptográficos](screenshots/vitoria.jpeg) 
 
 <a name="ferramentas"></a>
 ## 🛠️ Ferramentas e bibliotecas
