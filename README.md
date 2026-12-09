@@ -95,7 +95,6 @@ Verbum-Caninum/
 ├── configuracoes.py        Volume e modo de teste
 ├── constantes.py           Dimensões, caminhos e parâmetros da partida
 ├── main.py                 Ponto de entrada e coordenação da partida
-└── requirements.txt       Manifesto de dependências Python
 ```
 
 - **Fluxo da aplicação.** [`main.py`](main.py) inicia o Pygame, recebe os eventos e coordena a navegação entre menu, opções, introdução e partida. A classe `Partida` instancia os componentes, atualiza o jogo a cada quadro, registra abates e determina quando exibir a vitória ou a derrota.
