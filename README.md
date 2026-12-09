@@ -107,19 +107,19 @@ Verbum-Caninum/
 
 ### Menu inicial
 
-[Menu inicial de Verbum Caninum](screenshots/menu-inicial.jpeg) 
+![Menu inicial de Verbum Caninum](screenshots/menu-inicial.jpeg) 
 
 ### Opções do menu inicial
 
-[Opções do menu inicial, com volume e modo de teste](screenshots/opcoes.jpeg) 
+![Opções do menu inicial, com volume e modo de teste](screenshots/opcoes.jpeg) 
 
 ### Tela de apresentação da história
 
-[Apresentação da missão de Byte, com a história e as regras da partida](screenshots/apresentacao.jpeg) 
+![Apresentação da missão de Byte, com a história e as regras da partida](screenshots/apresentacao.jpeg) 
 
 ### Jogo rodando
 
-[Byte na arena durante uma partida, com o HUD em exibição](screenshots/partida1.jpeg) 
+![Byte na arena durante uma partida, com o HUD em exibição](screenshots/partida1.jpeg) 
 ![Jogo rodando](screenshots/partida2.jpeg)
 ![Jogo rodando](screenshots/partida3.jpeg)
 ![Jogo rodando](screenshots/partida4.jpeg)
