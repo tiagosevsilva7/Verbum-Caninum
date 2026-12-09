@@ -10,13 +10,13 @@ def carregar_sons():
     if not pygame.mixer.get_init():
         return
     arquivos = {
-        "entrada": ("assets/sons/barulho_botao_entrada (1).mp3", 0.3),
-        "saida": ("assets/sons/som_botao_saida1 (1).mp3", 0.5),
-        "Turbo": ("assets/sons/som_turbo (1).ogg", 0.1),
-        "Cura": ("assets/sons/som_vida1 (1).mp3", 0.2),
-        "Pergaminhos": ("assets/sons/som_pergaminho (1).mp3", 0.5),
-        "tiro": ("assets/sons/som_bala (1).mp3", 0.05),
-        "dano": ("assets/sons/perdeu_vida_som (1).ogg", 0.5),
+        "entrada": ("barulho_botao_entrada.mp3", 0.3),
+        "saida": ("som_botao_saida1.mp3", 0.5),
+        "Turbo": ("som_turbo.ogg", 0.1),
+        "Cura": ("som_vida1.mp3", 0.2),
+        "Pergaminhos": ("som_pergaminho.mp3", 0.5),
+        "tiro": ("som_bala.mp3", 0.05),
+        "dano": ("perdeu_vida_som.ogg", 0.5),
     }
     sons.clear()
     config.sons.clear()
