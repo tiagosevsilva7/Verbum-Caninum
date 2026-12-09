@@ -1,16 +1,19 @@
-# Largura e Altura da tela
-LARGURA = 640
-ALTURA = 480
+from pathlib import Path
+
+ASSETS = Path(__file__).resolve().parent / "assets"
+LARGURA, ALTURA = 1920, 1080
 CLOCK = 60
 
-# Cores usadas
-PRETO = (0, 0, 0)
-BRANCO = (255, 255, 255)
-VERDE = (0, 255, 0)
-AZUL = (0, 0, 255)
-VERMELHO = (255, 50, 50)
+VIDA_BYTE = 100
+DANO_CONTATO = 20
+DANO_TIRO = 8
+VELOCIDADE_BYTE = 360
+VELOCIDADE_TIRO = 1100
+INTERVALO_TIRO = 0.12
 
-# Constantes para melhor movimentação 
-ACELERACAO = 0.30      
-ATRITO = 0.80
-VELOCIDADE_MAXIMA = 4.2
+PONTOS_POR_ABATE = 10
+CURA_VALOR = 20
+DROP_CURA_INTERVALO = 10
+DROP_TURBO_INTERVALO = 20
+TURBO_DURACAO = 6
+TURBO_MULTIPLICADOR = 1.5
