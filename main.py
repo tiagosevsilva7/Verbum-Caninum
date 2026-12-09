@@ -8,6 +8,7 @@ from configuracoes import config
 from constantes import ALTURA, CLOCK, LARGURA, PONTOS_POR_ABATE
 from interface.hud import HUD
 from interface.hud_chefes import HUDChefes
+from interface.introducao import TelaIntroducao
 from interface.menu import TelaMenu
 from interface.opcoes import TelaOpcoes
 from interface.tela import TelaJogo
@@ -88,6 +89,7 @@ def jogar():
     menu = TelaMenu(LARGURA, ALTURA)
     opcoes = TelaOpcoes(LARGURA, ALTURA)
     partida = Partida()
+    introducao = TelaIntroducao(LARGURA, partida.imagens_itens)
     lgc_sons_gerais.carregar_sons()
     lgc_musica.musica_menu_inicial()
 
@@ -105,12 +107,19 @@ def jogar():
             estado = "sair" if pygame.K_ESCAPE in teclas_apertadas else menu.processar_eventos(eventos, mira)
             if estado == "jogando":
                 lgc_sons_gerais.botao_barulho_entrada()
-                partida.reiniciar()
-                lgc_musica.musica_batalha()
+                estado = "introducao"
             elif estado == "opcoes":
                 lgc_sons_gerais.botao_barulho_entrada()
                 opcoes.abrir()
             elif estado == "sair":
+                lgc_sons_gerais.barulho_botao_saida()
+        elif estado == "introducao":
+            estado = introducao.processar_eventos(eventos)
+            if estado == "jogando":
+                lgc_sons_gerais.botao_barulho_entrada()
+                partida.reiniciar()
+                lgc_musica.musica_batalha()
+            elif estado == "menu":
                 lgc_sons_gerais.barulho_botao_saida()
         elif estado == "opcoes":
             estado = opcoes.processar_eventos(eventos, mira)
@@ -129,6 +138,8 @@ def jogar():
         tela = video.superficie
         if estado == "menu":
             menu.desenhar(tela, mira)
+        elif estado == "introducao":
+            introducao.desenhar(tela, mira)
         elif estado == "opcoes":
             opcoes.desenhar(tela, mira)
         elif estado == "jogando":
