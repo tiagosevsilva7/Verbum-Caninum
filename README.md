@@ -58,7 +58,7 @@ Para recolher um item, basta encostar nele. O HUD exibe a pontuação, a vida de
 | Darllan Walace da Silva Filho | `dwsf` | [@Darllan-dwsf](https://github.com/Darllan-dwsf) | Interface, incluindo HUD, menu e mapa |
 | Mateus Albuquerque de Oliveira | `mao2` | [@terrenyyy](https://github.com/terrenyyy) | Inimigos e personagem jogável |
 | Pedro Victor Primo de Oliveira | `pvpo` | [@PedroVictorPrimo](https://github.com/PedroVictorPrimo) | Inimigos e personagem jogável |
-| Rafael Andrade da Silva | `ras18` | [@ras18-tech](https://github.com/ras18-tech) | Interface, incluindo HUD, menu e mapa |
+| Rafael Andrade da Silva | `ras18` | [@ras18-tech](https://github.com/ras18-tech)/[@HaroldoOTigre](https://github.com/HaroldoOTigre) | Interface, incluindo HUD, menu e mapa |
 | Tiago Severino da Silva | `tss7` | [@tiagosevsilva7](https://github.com/tiagosevsilva7) | Demonstração inicial, trilhas e efeitos sonoros |
 
 Todos os integrantes participaram da integração geral do código.
